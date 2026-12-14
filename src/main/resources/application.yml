@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/delivery}
+    username: ${DB_USER:delivery}
+    password: ${DB_PASSWORD:delivery}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  s3:
+    endpoint: ${S3_ENDPOINT:http://localhost:8333}   # vazio = AWS S3 real
+    region: ${AWS_REGION:us-east-1}
+    bucket: ${S3_BUCKET:delivery}
+    access-key: ${S3_ACCESS_KEY:local}
+    secret-key: ${S3_SECRET_KEY:local-secret}
+    create-bucket: ${S3_CREATE_BUCKET:true}
